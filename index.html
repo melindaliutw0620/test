@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教學研修室 · Teaching Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream:     #f5f0e8;
+    --parchment: #ede6d6;
+    --warm-tan:  #c9b99a;
+    --terracotta:#b5714a;
+    --rust:      #8c4a2f;
+    --ink:       #2e2318;
+    --text:      #3d2f22;
+    --muted:     #7a6a57;
+    --light-muted:#b0a090;
+    --border:    #ddd3c0;
+    --white-warm:#fdfaf5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Serif TC', serif;
+    background-color: var(--cream);
+    color: var(--text);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--rust);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 300;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 5rem 6rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #e8d8c0 0%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 1; animation: fadeUp 0.9s ease both; }
+
+  .hero-label {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--terracotta);
+    letter-spacing: 0.12em;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .hero-title {
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--warm-tan);
+    margin-bottom: 2rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 400px;
+    line-height: 2;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.8rem;
+    background: var(--terracotta);
+    color: var(--white-warm);
+    text-decoration: none;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    transition: background 0.25s, transform 0.2s;
+    border-radius: 2px;
+  }
+  .hero-cta:hover { background: var(--rust); transform: translateY(-2px); }
+  .hero-cta::after { content: '→'; font-size: 1rem; }
+
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .hero-card-stack {
+    position: relative;
+    height: 340px;
+  }
+
+  .stack-card {
+    position: absolute;
+    background: var(--white-warm);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    width: 280px;
+    box-shadow: 0 4px 24px rgba(60,35,15,0.08);
+  }
+
+  .stack-card:nth-child(1) { top: 20px; left: 40px; transform: rotate(-3deg); }
+  .stack-card:nth-child(2) { top: 60px; left: 70px; transform: rotate(1.5deg); }
+  .stack-card:nth-child(3) { top: 100px; left: 30px; transform: rotate(-1deg); }
+
+  .stack-card-tag {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .stack-card-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .stack-card-date {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.72rem;
+    color: var(--light-muted);
+    margin-top: 0.6rem;
+    display: block;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 5rem 6rem; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.2rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-en {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.8rem;
+    color: var(--warm-tan);
+    letter-spacing: 0.1em;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    position: relative;
+  }
+
+  h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 1.2em;
+    background: var(--terracotta);
+    margin-right: 0.8rem;
+    vertical-align: middle;
+    border-radius: 2px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+    margin: 0 6rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-section { background: var(--white-warm); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-avatar {
+    width: 200px;
+    height: 240px;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-avatar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, transparent 40%, rgba(181,113,74,0.07));
+  }
+
+  .avatar-icon {
+    font-size: 3.5rem;
+    line-height: 1;
+  }
+
+  .avatar-name {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--rust);
+  }
+
+  .about-content h3 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  .about-title-en {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .about-bio {
+    font-size: 0.93rem;
+    color: var(--text);
+    line-height: 2.1;
+    max-width: 560px;
+    margin-bottom: 2rem;
+  }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .tag {
+    padding: 0.3rem 0.9rem;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    border-radius: 2px;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .cat-card {
+    background: var(--white-warm);
+    border: 1px solid var(--border);
+    padding: 2rem 1.8rem;
+    border-radius: 4px;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--terracotta);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .cat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(60,35,15,0.10); border-color: var(--warm-tan); }
+  .cat-card:hover::before { transform: scaleX(1); }
+
+  .cat-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+
+  .cat-name {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .cat-name-en {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.75rem;
+    color: var(--warm-tan);
+    display: block;
+    margin-bottom: 0.8rem;
+  }
+
+  .cat-desc {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .cat-count {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 2rem;
+    color: var(--border);
+    position: absolute;
+    bottom: 1rem;
+    right: 1.5rem;
+  }
+
+  /* ── RECENT POSTS ── */
+  .posts-section { background: var(--white-warm); }
+
+  .posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .post-item {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .post-item:first-child { border-top: 1px solid var(--border); }
+  .post-item:hover .post-title { color: var(--terracotta); }
+
+  .post-date {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.75rem;
+    color: var(--light-muted);
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  .post-info { display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .post-cat-badge {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--terracotta);
+    text-transform: uppercase;
+  }
+
+  .post-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition: color 0.2s;
+    line-height: 1.5;
+  }
+
+  .post-excerpt {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .post-arrow {
+    color: var(--border);
+    font-size: 1rem;
+    transition: color 0.2s, transform 0.2s;
+  }
+  .post-item:hover .post-arrow { color: var(--terracotta); transform: translateX(4px); }
+
+  /* ── RESUME ── */
+  .resume-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .resume-col h3 {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--terracotta);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 1rem;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 90px;
+    top: 8px;
+    bottom: -1.5rem;
+    width: 1px;
+    background: var(--border);
+  }
+  .timeline-item:last-child::before { display: none; }
+
+  .timeline-year {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.75rem;
+    color: var(--warm-tan);
+    text-align: right;
+    padding-right: 1.2rem;
+    padding-top: 2px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: calc(90px - 5px);
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    background: var(--white-warm);
+    border: 2px solid var(--warm-tan);
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .timeline-content { padding-left: 1rem; }
+
+  .timeline-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-sub {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── SKILLS ── */
+  .skills-section { background: var(--parchment); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+  }
+
+  .skill-group h3 {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.82rem;
+    color: var(--terracotta);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .skill-item { display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .skill-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .skill-name {
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+
+  .skill-level {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.7rem;
+    color: var(--light-muted);
+  }
+
+  .skill-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--warm-tan), var(--terracotta));
+    border-radius: 2px;
+    animation: fillBar 1.2s ease both;
+  }
+
+  @keyframes fillBar {
+    from { width: 0 !important; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--warm-tan);
+    padding: 3rem 6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-name {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--parchment);
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .footer-sub {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--warm-tan); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 4rem 2rem; }
+    .divider { margin: 0 2rem; }
+    footer { padding: 2.5rem 2rem; }
+
+    .hero { grid-template-columns: 1fr; padding: 4rem 2rem; min-height: auto; gap: 3rem; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-avatar { width: 140px; height: 160px; }
+    .categories-grid { grid-template-columns: 1fr 1fr; }
+    .resume-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .post-item { grid-template-columns: 80px 1fr auto; gap: 1rem; }
+    footer { flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Your Name's Studio</a>
+  <ul class="nav-links">
+    <li><a href="#about">關於我</a></li>
+    <li><a href="#categories">教學分類</a></li>
+    <li><a href="#posts">近期記錄</a></li>
+    <li><a href="#resume">經歷</a></li>
+    <li><a href="#skills">專長</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="hero-label">Teaching Studio · 教學研修室</span>
+    <h1 class="hero-title">記錄教與學<br>的每一刻</h1>
+    <p class="hero-subtitle">Language · Humanities · Reflection</p>
+    <p class="hero-desc">
+      這裡是我的教學紀錄與思考的歸檔處。<br>
+      九年來在語文與人文課堂的探索、失敗與收穫，<br>
+      都在這裡慢慢沉澱。
+    </p>
+    <a href="#posts" class="hero-cta">瀏覽教學紀錄</a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="stack-card">
+        <span class="stack-card-tag">語文教學</span>
+        <div class="stack-card-title">中高年級寫作：從觀察到表達</div>
+        <span class="stack-card-date">2026 · March</span>
+      </div>
+      <div class="stack-card">
+        <span class="stack-card-tag">社會人文</span>
+        <div class="stack-card-title">漁獵課——與孩子一起走進土地</div>
+        <span class="stack-card-date">2026 · February</span>
+      </div>
+      <div class="stack-card">
+        <span class="stack-card-tag">進修與思考</span>
+        <div class="stack-card-title">讀漢語語言學的同時，一邊讀日文</div>
+        <span class="stack-card-date">2026 · March</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-header reveal">
+    <h2>關於我</h2>
+    <span class="section-en">About</span>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-avatar">
+      <span class="avatar-icon">🌿</span>
+      <span class="avatar-name">Your Name</span>
+    </div>
+    <div class="about-content">
+      <h3>你的名字</h3>
+      <span class="about-title-en">Language & Humanities Teacher</span>
+      <p class="about-bio">
+        國小語文與社會科教師，教學資歷十年。相信好的課堂需要讓孩子看見真實的世界，因此長期嘗試以生活作為素材，設計有意義的學習任務。曾在台北、花蓮等地任教，熱愛閱讀、料理，以及一切需要慢慢觀察的事物。
+        <br><br>
+        這個網站是我整理教學思考、記錄課堂故事的地方，也是我在教育路上留下的足跡。
+      </p>
+      <div class="about-tags">
+        <span class="tag">國語教學</span>
+        <span class="tag">社會科</span>
+        <span class="tag">閱讀理解</span>
+        <span class="tag">寫作教學</span>
+        <span class="tag">素養導向</span>
+        <span class="tag">課程設計</span>
+        <span class="tag">食農教育</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="section-header reveal">
+    <h2>教學紀錄分類</h2>
+    <span class="section-en">Categories</span>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card reveal">
+      <span class="cat-icon">✍️</span>
+      <div class="cat-name">語文社會教學</div>
+      <span class="cat-name-en">Language & Humanities</span>
+      <p class="cat-desc">國語、作文、閱讀理解、社會科課堂紀錄與教學設計</p>
+      <span class="cat-count">01</span>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-icon">🌱</span>
+      <div class="cat-name">食農與生活教育</div>
+      <span class="cat-name-en">Food & Life Education</span>
+      <p class="cat-desc">以食物為媒介，連結土地、生命與學習的課堂記錄</p>
+      <span class="cat-count">02</span>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-icon">💬</span>
+      <div class="cat-name">和孩子相處</div>
+      <span class="cat-name-en">Life with Children</span>
+      <p class="cat-desc">班級經營、師生互動、讓我印象深刻的課堂時刻</p>
+      <span class="cat-count">03</span>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-icon">📖</span>
+      <div class="cat-name">進修與反思</div>
+      <span class="cat-name-en">Learning & Reflections</span>
+      <p class="cat-desc">閱讀筆記、研習心得、對教育現場的持續思考</p>
+      <span class="cat-count">04</span>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-icon">🗺️</span>
+      <div class="cat-name">戶外與田野</div>
+      <span class="cat-name-en">Field & Outdoor</span>
+      <p class="cat-desc">校外教學、自然探索、讓孩子走出教室的學習紀錄</p>
+      <span class="cat-count">05</span>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-icon">📋</span>
+      <div class="cat-name">教學資源庫</div>
+      <span class="cat-name-en">Teaching Resources</span>
+      <p class="cat-desc">可供參考或下載的學習單、課程架構、備課資料</p>
+      <span class="cat-count">06</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- POSTS -->
+<section class="posts-section" id="posts">
+  <div class="section-header reveal">
+    <h2>近期紀錄</h2>
+    <span class="section-en">Recent Posts</span>
+  </div>
+  <div class="posts-list reveal">
+    <a class="post-item" href="#">
+      <div class="post-date">Mar 19<br>2026</div>
+      <div class="post-info">
+        <span class="post-cat-badge">語文教學</span>
+        <div class="post-title">中高年級寫作主題：可愛的仇人</div>
+        <div class="post-excerpt">從生活中熟悉的人際關係出發，引導孩子觀察矛盾情感，寫出有層次的人物描寫……</div>
+      </div>
+      <span class="post-arrow">→</span>
+    </a>
+    <a class="post-item" href="#">
+      <div class="post-date">Mar 19<br>2026</div>
+      <div class="post-info">
+        <span class="post-cat-badge">食農教育</span>
+        <div class="post-title">包小籠湯包——關於皮與餡的質地課</div>
+        <div class="post-excerpt">這堂課不只是做食物，而是讓孩子理解食材的性質，以及手作的精準與耐心……</div>
+      </div>
+      <span class="post-arrow">→</span>
+    </a>
+    <a class="post-item" href="#">
+      <div class="post-date">Mar 04<br>2026</div>
+      <div class="post-info">
+        <span class="post-cat-badge">進修與思考</span>
+        <div class="post-title">讀漢語語言學的同時一邊讀日文</div>
+        <div class="post-excerpt">兩種語言系統的對照，讓我對漢語本身的邏輯有了不一樣的理解……</div>
+      </div>
+      <span class="post-arrow">→</span>
+    </a>
+    <a class="post-item" href="#">
+      <div class="post-date">Feb 12<br>2026</div>
+      <div class="post-info">
+        <span class="post-cat-badge">社會人文</span>
+        <div class="post-title">高年級：漁獵課（合作課程）</div>
+        <div class="post-excerpt">和生活課老師合作設計的跨科課程，帶孩子思考人與食物鏈的關係……</div>
+      </div>
+      <span class="post-arrow">→</span>
+    </a>
+    <a class="post-item" href="#">
+      <div class="post-date">Jan 09<br>2026</div>
+      <div class="post-info">
+        <span class="post-cat-badge">戶外與田野</span>
+        <div class="post-title">關於種籽的校外教學大旅行</div>
+        <div class="post-excerpt">從種籽到果實，一趟讓孩子對生命週期產生真實感受的戶外學習……</div>
+      </div>
+      <span class="post-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="section-header reveal">
+    <h2>教學經歷</h2>
+    <span class="section-en">Experience</span>
+  </div>
+  <div class="resume-grid">
+    <div class="resume-col reveal">
+      <h3>任教經歷</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">2020 —<br>至今</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">○○國民小學</div>
+            <div class="timeline-sub">語文領域教師 · 高年級導師<br>兼任課程發展委員會</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2016 —<br>2020</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">△△國民小學</div>
+            <div class="timeline-sub">中年級導師 · 語文領域教師<br>推動食農教育課程</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2014 —<br>2016</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">實習暨代理教師</div>
+            <div class="timeline-sub">花蓮縣某國小實習<br>台北市代理教師一年</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="resume-col reveal">
+      <h3>學歷與進修</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">閱讀理解教學工作坊</div>
+            <div class="timeline-sub">國立台灣師範大學<br>完成進階認證</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2022</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">素養導向課程設計研習</div>
+            <div class="timeline-sub">教育部國教署<br>三十六小時研習認證</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2014</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">國立○○大學</div>
+            <div class="timeline-sub">教育學系 學士<br>輔修中文系</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-header reveal">
+    <h2>教學與行政專長</h2>
+    <span class="section-en">Skills & Competencies</span>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <h3>教學專長</h3>
+      <div class="skill-list">
+        <div class="skill-item">
+          <div class="skill-label">
+            <span class="skill-name">閱讀理解與文本分析</span>
+            <span class="skill-level">精熟</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">
+            <span class="skill-name">寫作教學與評量設計</span>
+            <span class="skill-level">精熟</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">
+            <span class="skill-name">社會科統整課程設計</span>
+            <span class="skill-level">熟練</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">
+            <span class="skill-name">跨科合作課程規劃</span>
+            <span class="skill-level">熟練</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width:76%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">
+            <span class="skill-name">食農 · 戶外教育</span>
+            <span class="skill-level">熟練</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <h3>行政與其他</h3>
+      <div class="skill-list">
+        <div class="skill-item">
+          <div class="skill-label">
+            <span class="skill-name">班級經營與輔導</span>
+            <span class="skill-level">精熟</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">
+            <span class="skill-name">課程發展委員會</span>
+            <span class="skill-level">熟練</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">
+            <span class="skill-name">教學觀察與回饋</span>
+            <span class="skill-level">熟練</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">
+            <span class="skill-name">閱讀推廣活動規劃</span>
+            <span class="skill-level">熟練</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">
+            <span class="skill-name">數位教學工具應用</span>
+            <span class="skill-level">基礎</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <span class="footer-name">Your Name's Studio</span>
+    <span class="footer-sub">教學研修室 · 語文與人文的紀錄空間</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Facebook</a></li>
+    <li><a href="#">聯絡我</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
